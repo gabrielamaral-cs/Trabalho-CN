@@ -68,7 +68,7 @@ for i = 1:length(alarmes)
 
         Ln = Lnovo;
 
-        if erro <= tol*abs(Lnovo)
+        if erro <= tol*(1 + abs(Lnovo))
             break;
         end
 
@@ -105,7 +105,7 @@ for i = 1:length(alarmes)
             break;
         end
 
-        if k > 1 && erro <= tol*abs(Lb)
+        if k > 1 && erro <= tol*(1 + abs(Lb))
             break;
         end
 
@@ -165,7 +165,7 @@ for i = 1:length(alarmes)
 
             Ls = Lnovo;
 
-            if erro <= tol*abs(Lnovo)
+            if erro <= tol*(1 + abs(Lnovo))
                 break;
             end
 

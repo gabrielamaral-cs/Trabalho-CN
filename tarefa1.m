@@ -1,5 +1,9 @@
 graphics_toolkit('qt');
 
+if ~exist('figuras/tarefa1', 'dir')
+    mkdir('figuras/tarefa1');
+end
+
 R25 = 10000;
 
 tC = [0; 25; 100];
@@ -26,7 +30,7 @@ xlabel('Temperatura (C)');
 ylabel('Resistencia (ohms)');
 grid on;
 
-print('figuras/resistencia_temperatura.png', '-dpng');
+print('figuras/tarefa1/resistencia_temperatura.png', '-dpng');
 
 ordens = log10(max(R_med) / min(R_med));
 
@@ -39,4 +43,4 @@ xlabel('ln(R/1 ohm)');
 ylabel('1/T (K^{-1})');
 grid on;
 
-print('figuras/inverso_temperatura.png', '-dpng');
+print('figuras/tarefa1/inverso_temperatura.png', '-dpng');

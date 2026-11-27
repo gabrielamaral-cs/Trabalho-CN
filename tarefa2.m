@@ -1,5 +1,9 @@
 graphics_toolkit('qt');
 
+if ~exist('figuras/tarefa2', 'dir')
+    mkdir('figuras/tarefa2');
+end
+
 dados = dlmread('dados/dados_bancada.csv', ',');
 
 tC_ref = dados(:, 1);
@@ -67,7 +71,7 @@ xlabel('Temperatura (C)');
 ylabel('Erro (C)');
 grid on;
 
-print('figuras/erro_beta_25_85.png', '-dpng');
+print('figuras/tarefa2/erro_beta_25_85.png', '-dpng');
 
 n2 = length(x);
 Sx = sum(x);
@@ -119,7 +123,7 @@ xlabel('Temperatura (C)');
 ylabel('Erro (C)');
 grid on;
 
-print('figuras/erro_beta_34_pontos.png', '-dpng');
+print('figuras/tarefa2/erro_beta_34_pontos.png', '-dpng');
 
 fprintf('\nComparacao dos ajustes\n');
 fprintf('Beta de 25 a 85 C: %.4f K\n', beta);

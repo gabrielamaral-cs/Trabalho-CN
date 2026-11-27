@@ -86,19 +86,25 @@ for i = 1:length(faixas)
 
     indices = faixas{i};
 
+    t_faixa = tC_ref(indices);
+    St = sum((t_faixa - mean(t_faixa)).^2);
+
     fprintf('\nFaixa: %s C\n', nomes_faixas{i});
-    fprintf('%-20s %15s %15s\n', ...
-            'Modelo', 'Erro maximo', 'RMSE');
+
+    fprintf('%-20s %15s %15s %15s %15s\n', ...
+            'Modelo', 'Erro maximo', 'RMSE', 'Sr', 'R2');
 
     for j = 1:length(modelos)
 
         e = erros(indices, j);
 
         erro_max = max(abs(e));
-        rmse = sqrt(mean(e.^2));
+        Sr = sum(e.^2);
+        rmse = sqrt(Sr/length(e));
+        R2 = 1 - Sr/St;
 
-        fprintf('%-20s %15.4f %15.4f\n', ...
-                modelos{j}, erro_max, rmse);
+        fprintf('%-20s %15.4f %15.4f %15.6f %15.8f\n', ...
+                modelos{j}, erro_max, rmse, Sr, R2);
 
     end
 
@@ -111,13 +117,17 @@ hold on;
 
 plot(tC_ref, erro_sh, 's-');
 plot(tC_ref, erro_poli, '^-');
+plot([-50, 150], [0, 0], 'k--');
 
 title('Comparacao dos erros dos tres modelos');
 xlabel('Temperatura (C)');
 ylabel('Erro (C)');
 
+xlim([-50, 150]);
+ylim([-2, 4]);
+
 legend('Beta', 'Steinhart-Hart', 'Polinomial', ...
-       'location', 'best');
+       'Erro zero', 'location', 'north');
 
 grid on;
 hold off;

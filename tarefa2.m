@@ -66,10 +66,21 @@ fprintf('Erro maximo: %.4f C\n', erro_max);
 
 figure;
 plot(tC_ref, erro, 'o-');
+hold on;
+plot([-50, 150], [0, 0], 'k--');
+
 title('Erro do modelo Beta - Ajuste de 25 a 85 C');
 xlabel('Temperatura (C)');
 ylabel('Erro (C)');
+
+xlim([-50, 150]);
+ylim([-2, 4]);
+
+legend('Modelo Beta - 25 a 85 C', 'Erro zero', ...
+       'location', 'north');
+
 grid on;
+hold off;
 
 print('figuras/tarefa2/erro_beta_25_85.png', '-dpng');
 
@@ -118,10 +129,21 @@ fprintf('Erro maximo: %.4f C\n', erro_max2);
 
 figure;
 plot(tC_ref, erro2, 'o-');
+hold on;
+plot([-50, 150], [0, 0], 'k--');
+
 title('Erro do modelo Beta - Ajuste com 34 pontos');
 xlabel('Temperatura (C)');
 ylabel('Erro (C)');
+
+xlim([-50, 150]);
+ylim([-2, 4]);
+
+legend('Modelo Beta - 34 pontos', 'Erro zero', ...
+       'location', 'north');
+
 grid on;
+hold off;
 
 print('figuras/tarefa2/erro_beta_34_pontos.png', '-dpng');
 

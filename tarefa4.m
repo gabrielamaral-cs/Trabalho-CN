@@ -36,7 +36,9 @@ for i = 1:length(alarmes)
     f = @(L) c3*L.^3 + c2*L + c1 - 1/Ta;
     df = @(L) 3*c3*L.^2 + c2;
 
+    fprintf('\n========================================\n');
     fprintf('Alarme: %.1f C\n', ta);
+    fprintf('========================================\n');
 
     fprintf('\nEquacao:\n');
     fprintf('f(L) = %.10e*L^3 + %.10e*L + %.10e\n', ...
@@ -66,7 +68,7 @@ for i = 1:length(alarmes)
 
         Ln = Lnovo;
 
-        if erro <= tol*(1 + abs(Lnovo))
+        if erro <= tol*abs(Lnovo)
             break;
         end
 
@@ -103,7 +105,7 @@ for i = 1:length(alarmes)
             break;
         end
 
-        if k > 1 && erro <= tol*(1 + abs(Lb))
+        if k > 1 && erro <= tol*abs(Lb)
             break;
         end
 
@@ -163,7 +165,7 @@ for i = 1:length(alarmes)
 
             Ls = Lnovo;
 
-            if erro <= tol*(1 + abs(Lnovo))
+            if erro <= tol*abs(Lnovo)
                 break;
             end
 

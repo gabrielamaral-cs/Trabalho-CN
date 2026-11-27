@@ -25,9 +25,10 @@ T_ref = tC_ref + 273.15;
 
 figure;
 semilogy(tC_ref, R_med, 'o-');
-title('Resistencia x Temperatura');
+title('Resistencia x temperatura');
 xlabel('Temperatura (C)');
 ylabel('Resistencia (ohms)');
+legend('Dados da bancada', 'location', 'southwest');
 grid on;
 
 print('figuras/tarefa1/resistencia_temperatura.png', '-dpng');
@@ -41,6 +42,7 @@ plot(log(R_med), 1./T_ref, 'o');
 title('1/T x ln(R)');
 xlabel('ln(R/1 ohm)');
 ylabel('1/T (K^{-1})');
+legend('Dados da bancada', 'location', 'northwest');
 grid on;
 
 print('figuras/tarefa1/inverso_temperatura.png', '-dpng');

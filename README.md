@@ -40,6 +40,8 @@ O projeto consiste na calibração de um sensor de temperatura NTC Vishay NTCLE1
 │   │   └── comparacao_erros.png
 │   └── tarefa5
 │       └── interpolacao_newton.png
+├── resultados
+│   └── saida_principal.txt
 ├── LEIAME.txt
 ├── README.md
 ├── aprofundamento1.m

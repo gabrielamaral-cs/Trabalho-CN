@@ -1,0 +1,65 @@
+PROJETO 2 - CALIBRANDO UM SENSOR DE TEMPERATURA PARA IOT
+
+Disciplina: Calculo Numerico
+Universidade Federal de Uberlandia (UFU)
+
+Consultoria: Bit & Kelvin Engenharia de Sensores
+Cliente: AgroSense IoT Ltda.
+
+1. ORIGEM DOS DADOS
+
+Os dados utilizados neste projeto foram simulados a partir
+da equacao de resistencia em funcao da temperatura fornecida
+no enunciado do trabalho, baseada no datasheet do fabricante
+Vishay para o termistor NTCLE100E3103.
+
+Fonte: Vishay - NTCLE100E3, NTC Thermistors, Radial Leaded.
+
+https://www.vishay.com/docs/29049/ntcle100.pdf
+
+Data de acesso: 27/11/2026.
+Data de geracao dos dados: 27/11/2026.
+
+2. DESCRICAO DOS DADOS
+
+Arquivo: dados/dados_bancada.csv
+
+Quantidade de registros: 34.
+Faixa nominal de temperatura: -40 a 125 graus Celsius.
+Intervalo nominal: 5 graus Celsius.
+Separador: virgula.
+Semente aleatoria: 2026.
+
+Coluna 1: temperatura de referencia em graus Celsius.
+Coluna 2: resistencia medida simulada em ohms.
+
+Os dados possuem ruido aleatorio gaussiano com desvio
+padrao relativo de 0,2% na resistencia e desvio padrao
+de 0,05 grau Celsius na temperatura.
+
+Os dados sao simulados, nao sendo provenientes de
+medicoes experimentais reais.
+
+3. AMBIENTE DE EXECUCAO
+
+Software: GNU Octave.
+Versao utilizada: 11.3.0.
+Toolkit grafico: Qt.
+
+4. INSTRUCOES DE EXECUCAO
+
+Abra o terminal na pasta principal do projeto e execute:
+
+octave --no-gui principal.m
+
+O script executa as tarefas e os aprofundamentos,
+apresenta as tabelas no terminal e salva os graficos
+na pasta figuras.
+
+Caso seja necessario gerar novamente os dados, execute:
+
+octave --no-gui gerar_dados_bancada.m
+
+O arquivo CSV ja esta incluido no projeto, portanto
+nao e necessario gera-lo novamente para executar
+o script principal.

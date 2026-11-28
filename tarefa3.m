@@ -17,6 +17,7 @@ x = log(R_med./R25);
 L = log(R_med);
 y = 1./T_ref;
 
+% Ajuste dos tres modelos pelas equacoes normais
 A_beta = [ones(n, 1), x];
 c_beta = (A_beta'*A_beta)\(A_beta'*y);
 
@@ -26,10 +27,12 @@ c_sh = (A_sh'*A_sh)\(A_sh'*y);
 A_poli = [ones(n, 1), L, L.^2, L.^3];
 c_poli = (A_poli'*A_poli)\(A_poli'*tC_ref);
 
+% Calculo das temperaturas estimadas em Celsius
 tC_beta = 1./(A_beta*c_beta) - 273.15;
 tC_sh = 1./(A_sh*c_sh) - 273.15;
 tC_poli = A_poli*c_poli;
 
+% Calculo dos residuos dos modelos
 erro_beta = tC_beta - tC_ref;
 erro_sh = tC_sh - tC_ref;
 erro_poli = tC_poli - tC_ref;
@@ -58,6 +61,7 @@ end
 
 fprintf('Numero de coeficientes: %d\n', length(c_poli));
 
+% Separacao das subfaixas pelas temperaturas nominais
 tC_nom = (-40:5:125)';
 
 faixas = {
@@ -82,6 +86,7 @@ modelos = {
     'Polinomial'
 };
 
+% Calculo das metricas de erro por faixa
 for i = 1:length(faixas)
 
     indices = faixas{i};
@@ -110,6 +115,7 @@ for i = 1:length(faixas)
 
 end
 
+% Comparacao grafica dos tres modelos
 figure;
 
 plot(tC_ref, erro_beta, 'o-');

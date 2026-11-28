@@ -13,6 +13,7 @@ L = log(R_med);
 x = log(R_med./R25);
 y = 1./T_ref;
 
+% Ajuste dos modelos Beta e Steinhart-Hart
 A_beta = [ones(n, 1), x];
 c_beta = (A_beta'*A_beta)\(A_beta'*y);
 
@@ -23,6 +24,7 @@ c1 = c_sh(1);
 c2 = c_sh(2);
 c3 = c_sh(3);
 
+% Parametros de convergencia dos metodos numericos
 tol = 1e-8;
 max_iter = 100;
 
@@ -33,6 +35,7 @@ for i = 1:length(alarmes)
     ta = alarmes(i);
     Ta = ta + 273.15;
 
+    % Equacao do alarme e sua derivada
     f = @(L) c3*L.^3 + c2*L + c1 - 1/Ta;
     df = @(L) 3*c3*L.^2 + c2;
 
@@ -48,6 +51,7 @@ for i = 1:length(alarmes)
     fprintf('f''(L) = %.10e*L^2 + %.10e\n', ...
             3*c3, c2);
 
+    % Estimativa inicial pelo modelo Beta
     L0 = log(R25) + (1/Ta - c_beta(1))/c_beta(2);
 
     fprintf('\nMetodo de Newton\n');
@@ -56,6 +60,7 @@ for i = 1:length(alarmes)
     fprintf('%5s %16s %16s %16s\n', ...
             'Iter', 'L', 'f(L)', 'Erro');
 
+    % Implementacao do metodo de Newton
     Ln = L0;
 
     for k = 1:max_iter
@@ -76,6 +81,7 @@ for i = 1:length(alarmes)
 
     iter_newton = k;
 
+    % Definicao do intervalo e verificacao da troca de sinal
     a = log(100);
     b = log(1e6);
 
@@ -91,6 +97,7 @@ for i = 1:length(alarmes)
     fprintf('%5s %14s %14s %14s %14s %14s\n', ...
             'Iter', 'a', 'b', 'L', 'f(L)', 'Erro');
 
+    % Implementacao do metodo da bisseccao
     anterior = NaN;
 
     for k = 1:max_iter
@@ -121,6 +128,7 @@ for i = 1:length(alarmes)
 
     iter_bisseccao = k;
 
+    % Conversao das raizes em resistencia e ADC
     R_newton = exp(Ln);
     R_bisseccao = exp(Lb);
 
@@ -139,6 +147,7 @@ for i = 1:length(alarmes)
             'Bisseccao', Lb, R_bisseccao, ADC_bisseccao, ...
             iter_bisseccao);
 
+    % Analise da sensibilidade do ADC
     temperaturas = [ta - 0.5, ta + 0.5];
 
     valores_adc = zeros(1, 2);

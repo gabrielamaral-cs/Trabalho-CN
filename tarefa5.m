@@ -19,11 +19,13 @@ n = length(tC_ref);
 
 fprintf('\nCalibracao de 3 pontos\n');
 
+% Selecao dos tres pontos de calibracao
 idx3 = find(ismember(tC_nom, [-20, 25, 80]));
 
 L3 = L(idx3);
 y3 = y(idx3);
 
+% Resolucao do sistema de interpolacao
 A3 = [ones(3, 1), L3, L3.^3];
 
 c3 = A3\y3;
@@ -48,6 +50,7 @@ erro_interp = tC_interp - tC_ref;
 
 erro_max_interp = max(abs(erro_interp));
 
+% Ajuste por minimos quadrados para comparacao
 c_mmq = (A_sh'*A_sh)\(A_sh'*y);
 
 tC_mmq = 1./(A_sh*c_mmq) - 273.15;
@@ -68,6 +71,7 @@ fprintf('%-25s %15.4f\n', ...
 
 fprintf('\nInterpolacao de Newton de grau 11\n');
 
+% Selecao dos 12 pontos igualmente espacados por indice
 idx = round(linspace(1, 34, 12));
 
 L12 = L(idx);
@@ -87,6 +91,7 @@ end
 
 m = length(idx);
 
+% Construcao da tabela de diferencas divididas
 D = zeros(m, m);
 D(:, 1) = t12;
 
@@ -111,6 +116,7 @@ for i = 1:m
 
 end
 
+% Avaliacao do polinomio nos 22 pontos restantes
 idx_teste = setdiff(1:n, idx);
 
 L_teste = L(idx_teste);
@@ -143,6 +149,7 @@ end
 fprintf('\nErro maximo nos 22 pontos: %.4f C\n', ...
         max(abs(erro_teste)));
 
+% Definicao da malha com extrapolacao de 5%
 amplitude = max(L) - min(L);
 
 L_fino = linspace(min(L) - 0.05*amplitude, ...
@@ -157,6 +164,7 @@ for i = m-1:-1:1
 
 end
 
+% Grafico do polinomio interpolador de Newton
 figure;
 
 plot(L_fino, p_fino, 'b-');

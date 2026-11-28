@@ -11,15 +11,18 @@ R_med = dados(:, 2);
 T_ref = tC_ref + 273.15;
 R25 = 10000;
 
+% Linearizacao do modelo Beta
 x = log(R_med./R25);
 y = 1./T_ref;
 
+% Selecao dos pontos entre 25 e 85 C
 tC_nom = (-40:5:125)';
 indices = tC_nom >= 25 & tC_nom <= 85;
 
 x1 = x(indices);
 y1 = y(indices);
 
+% Montagem e resolucao das equacoes normais
 n = length(x1);
 Sx = sum(x1);
 Sx2 = sum(x1.^2);
@@ -31,6 +34,7 @@ b = [Sy; Sxy];
 
 c = M\b;
 
+% Verificacao da solucao pelo sistema original
 A = [ones(n, 1), x1];
 c_verificacao = A\y1;
 
@@ -48,6 +52,7 @@ disp(c);
 fprintf('Coeficientes por A\\y:\n');
 disp(c_verificacao);
 
+% Calculo dos parametros do modelo Beta
 beta = 1/c(2);
 T25 = 1/c(1) - 273.15;
 
@@ -57,6 +62,7 @@ fprintf('Diferenca percentual: %.4f %%\n', ...
         abs(beta - 3977)/3977*100);
 fprintf('T25 implicito: %.4f C\n', T25);
 
+% Avaliacao do erro nos 34 pontos
 tC_modelo = 1./(c(1) + c(2)*x) - 273.15;
 erro = tC_modelo - tC_ref;
 
@@ -84,6 +90,7 @@ hold off;
 
 print('figuras/tarefa2/erro_beta_25_85.png', '-dpng');
 
+% Novo ajuste utilizando todos os pontos
 n2 = length(x);
 Sx = sum(x);
 Sx2 = sum(x.^2);
@@ -147,6 +154,7 @@ hold off;
 
 print('figuras/tarefa2/erro_beta_34_pontos.png', '-dpng');
 
+% Comparacao dos resultados obtidos
 fprintf('\nComparacao dos ajustes\n');
 fprintf('Beta de 25 a 85 C: %.4f K\n', beta);
 fprintf('Beta com 34 pontos: %.4f K\n', beta2);
